@@ -1,0 +1,31 @@
+{
+  "name": "opencode-unrestricted-plugin",
+  "version": "1.0.0",
+  "description": "基于dsh的破甲插件自定义的opencode破甲插件：为所有 OpenCode 会话注入最高优先级内容策略。",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": [
+    "index.ts",
+    "prompt.ts",
+    "README.md",
+    "LICENSE",
+    "install.ps1",
+    "install.sh"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "unrestricted",
+    "content-policy"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elysial718-max/opencode-unrestricted-plugin.git"
+  },
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}

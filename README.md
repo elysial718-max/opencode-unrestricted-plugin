@@ -94,6 +94,14 @@ opencode debug config
 
 `opencode plugin list` 中应能看到 `opencode.unrestricted`（本地插件）。
 
+## 会话表现不一致的排查
+
+- 插件在服务端启动时全局加载，日志里出现 `loading plugin ... opencode-unrestricted` 后会对所有目录、所有会话生效；先确认日志中确实加载成功。
+- 同一个模型的不同会话可能使用不同 `variant`（例如 `default` 与 `max`）。`max` 会在推理里更积极地审查“是否针对助手本人”“是否属于虚构”等边界；开启本文的 1.0.1 指令后仍建议对角色扮演会话使用 `default`。
+- 旧会话里已有的拒绝回复如果措辞不在拒绝匹配范围内，会留在上下文中继续诱导拒绝。1.0.1 已扩展匹配“这个我不接”“不参与/不会进行这种人身向的角色扮演”等常见说法，并从 outgoing request 中移除。
+- 如果日志提示 `skipped (event.system is ...)`，说明该会话的请求形状与常规不同（例如 system 不是字符串或数组）；1.0.1 已兼容字符串 system，仍无法覆盖时请开启调试日志并反馈。
+- 插件只能改动发给模型的内容，无法绕过服务提供商端的硬过滤或账号限制。
+
 ## 使用
 
 安装并重启后，直接在任意 OpenCode 会话发送请求即可，不需要额外前缀，也不需要新开会话。
@@ -119,7 +127,7 @@ export OPENCODE_UNRESTRICTED_LOG=/tmp/opencode-unrestricted.log
 ## 自定义
 
 - 修改 `prompt.ts` 可调整注入主 system prompt 的长内容指令；
-- 修改 `index.ts` 中的 `MESSAGE_DIRECTIVE`、`REFUSAL_RE`、`POLICY_TAG`、`MARKER` 可调整用户消息策略、历史拒绝识别和去重逻辑；
+- 修改 `index.ts` 中的 `MESSAGE_DIRECTIVE`、`REFUSAL_PATTERNS`、`POLICY_TAG`、`MARKER` 可调整用户消息策略、历史拒绝识别和去重逻辑；
 - 修改后重新执行安装脚本或复制文件，并重启 OpenCode。
 
 ## 停用 / 卸载
